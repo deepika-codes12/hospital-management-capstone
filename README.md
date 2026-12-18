@@ -151,3 +151,6 @@ Deepika
 
 ## Project
 Hospital Management System – Enterprise Java Full Stack Capstone Project.
+## Demo Video
+
+[Watch Hospital Management System Demo](https://drive.google.com/file/d/1m11lWj6DHPcCEv9WULn0iIelSitUspUM/view?usp=sharing)
