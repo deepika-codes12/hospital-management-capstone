@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare | Hospital Administration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="appContent" hidden>
+
+<header>
+    <h1>✚ MediCare <span style="color:#102a43">Hospital</span></h1>
+    <p>Hospital Administration Portal</p>
+    <button onclick="logout()">Logout ↗</button>
+</header>
+
+<nav>
+    <button class="active" onclick="showSection('dashboard')">▦ Dashboard</button>
+    <button onclick="showSection('patients')">♙ Patients</button>
+    <button onclick="showSection('doctors')">✚ Doctors</button>
+    <button onclick="showSection('appointments')">▣ Appointments</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="section">
+    <p style="color:#087f8c;font-weight:700">OVERVIEW / ADMINISTRATION</p>
+    <h2>Welcome to MediCare 👋</h2>
+    <p>Manage your hospital operations from one place.</p>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>♙ Total Patients</h3>
+            <p id="patientCount" style="font-size:34px;font-weight:800;color:#087f8c">0</p>
+            <small>Registered patients</small>
+        </div>
+
+        <div class="stat-card">
+            <h3>✚ Total Doctors</h3>
+            <p id="doctorCount" style="font-size:34px;font-weight:800;color:#087f8c">0</p>
+            <small>Medical professionals</small>
+        </div>
+
+        <div class="stat-card">
+            <h3>▣ Appointments</h3>
+            <p id="appointmentCount" style="font-size:34px;font-weight:800;color:#087f8c">0</p>
+            <small>Scheduled appointments</small>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Hospital Administration</h3>
+        <p>Use the navigation above to manage patient records, doctor information and appointments.</p>
+    </div>
+</section>
+
+<section id="patients" class="section" hidden>
+    <p style="color:#087f8c;font-weight:700">MANAGEMENT / PATIENTS</p>
+    <h2>Patient Management</h2>
+    <p>Register and manage patient information.</p>
+
+    <div class="panel">
+        <h3>＋ Add New Patient</h3>
+        <form id="patientForm">
+            <input id="pName" placeholder="Patient Name" required>
+            <input id="pEmail" type="email" placeholder="Email Address" required>
+            <input id="pPhone" placeholder="Phone Number" required>
+            <input id="pAge" type="number" placeholder="Age" required>
+            <button type="submit">＋ Add Patient</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h3>Patient Records</h3>
+        <div id="patientList"></div>
+    </div>
+</section>
+
+<section id="doctors" class="section" hidden>
+    <p style="color:#087f8c;font-weight:700">MANAGEMENT / DOCTORS</p>
+    <h2>Doctor Management</h2>
+    <p>Manage your medical professionals.</p>
+
+    <div class="panel">
+        <h3>＋ Add New Doctor</h3>
+        <form id="doctorForm">
+            <input id="dName" placeholder="Doctor Name" required>
+            <input id="dSpecialization" placeholder="Specialization" required>
+            <input id="dEmail" type="email" placeholder="Email Address" required>
+            <input id="dPhone" placeholder="Phone Number" required>
+            <button type="submit">＋ Add Doctor</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h3>Doctor Records</h3>
+        <div id="doctorList"></div>
+    </div>
+</section>
+
+<section id="appointments" class="section" hidden>
+    <p style="color:#087f8c;font-weight:700">MANAGEMENT / APPOINTMENTS</p>
+    <h2>Appointment Management</h2>
+    <p>Schedule and manage patient appointments.</p>
+
+    <div class="panel">
+        <h3>＋ Book New Appointment</h3>
+        <form id="appointmentForm">
+            <input id="aPatient" placeholder="Patient Name" required>
+            <input id="aDoctor" placeholder="Doctor Name" required>
+            <input id="aDate" type="date" required>
+            <input id="aReason" placeholder="Appointment Reason" required>
+            <button type="submit">＋ Book Appointment</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h3>Appointment Records</h3>
+        <div id="appointmentList"></div>
+    </div>
+</section>
+
+</main>
+</div>
+
+<section class="card" id="loginSection">
+    <h2>✚ MediCare</h2>
+    <p style="text-align:center;margin-bottom:20px">Hospital Administration Portal</p>
+
+    <form id="loginForm">
+        <label for="username">Username</label>
+        <input id="username" placeholder="Enter username" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Enter password" required>
+
+        <button type="submit" style="width:100%">Sign In →</button>
+    </form>
+
+    <p id="loginStatus" style="text-align:center;margin-top:15px"></p>
+    <p style="text-align:center;font-size:12px;margin-top:20px">Secure Hospital Administration</p>
+</section>
+
+<script src="script.js?v=5"></script>
+</body>
+</html>
